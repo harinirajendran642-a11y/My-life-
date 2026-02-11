@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Hari Prabhu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI', sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  position:relative;
+}
+
+h1{
+  font-size:42px;
+  margin-bottom:30px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px white; }
+  to{ text-shadow:0 0 30px red; }
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#00ff99;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#ff4d4d;
+  position:absolute;
+}
+
+#finalScreen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#ff4d6d,#c9184a);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-size:32px;
+  animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.highlight{
+  font-size:40px;
+  font-weight:bold;
+  margin-top:20px;
+  animation: glow 2s infinite alternate;
+}
+
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10vh); opacity:1;}
+  to{ transform:translateY(100vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hari Prabhu ❤️<br>Will You Be My Valentine?</h1>
+
+  <button id="yes" onclick="showLove()">Yes 💖</button>
+  <button id="no" onmouseover="moveButton()">No 😜</button>
+</div>
+
+<div id="finalScreen">
+  <div>Hari Prabhu ❤️</div>
+  <div class="highlight">Till The End,<br>Love You Forever 💍💕</div>
+</div>
+
+<script>
+
+function moveButton(){
+  var x = Math.random() * window.innerWidth;
+  var y = Math.random() * window.innerHeight;
+  document.getElementById("no").style.left = x + "px";
+  document.getElementById("no").style.top = y + "px";
+}
+
+function showLove(){
+  document.getElementById("finalScreen").style.display="flex";
+
+  for(let i=0;i<50;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
